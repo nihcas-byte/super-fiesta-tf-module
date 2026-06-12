@@ -25,3 +25,11 @@ output "vnet_subnets" {
 output "subnet_ids" {
   value = [for subnet in module.mod_subnet : subnet.subnet_id]
 }
+
+output "public_ip_id" {
+  value = module.mod_public_ip.public_ip_id
+}
+
+output "public_ip_address" {
+  value = module.mod_public_ip.public_ip_address
+}

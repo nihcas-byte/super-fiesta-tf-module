@@ -1,5 +1,15 @@
 module "mod_bastion_host" {
-  source = "./modules/azurerm_bastion_host"
+  source         = "./modules/azurerm_bastion_host"
+  
+  rg_location    = module.mod_resource_group.rg_location
+  rg_name        = module.mod_resource_group.rg_name
+  
+  for_each       = var.bastion_hosts
+  bastion_name   = each.value.bastion_name
+  ip_config_name = each.value.ip_config_name
+
+  subnet_id      = module.mod_subnet["AzureBastionSubnet"].subnet_id
+  public_ip_id   = module.mod_public_ip.public_ip_id
 }
 
 module "mod_nsg" {
@@ -44,4 +54,13 @@ module "mod_virtual_network2" {
 module "mod_vnet_peering" {
   source = "./modules/azurerm_virtual_network_peering"
 
+}
+
+module "mod_public_ip" {
+  source            = "./modules/azurerm_public_ip"
+  public_ip_name    = var.public_ip_name
+  allocation_method = var.allocation_method
+  sku               = var.sku
+  rg_name           = module.mod_resource_group.rg_name
+  rg_location       = module.mod_resource_group.rg_location
 }
