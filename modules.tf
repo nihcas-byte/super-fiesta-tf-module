@@ -53,7 +53,13 @@ module "mod_virtual_network2" {
 
 module "mod_vnet_peering" {
   source = "./modules/azurerm_virtual_network_peering"
-
+  
+  rg_name = module.mod_resource_group.rg_name
+  vnet1_name = module.mod_virtual_network1.vnet_name
+  vnet2_name = module.mod_virtual_network2.vnet_name
+  vnet1_id = module.mod_virtual_network1.vnet_id
+  vnet2_id = module.mod_virtual_network2.vnet_id
+  
 }
 
 module "mod_public_ip" {
@@ -63,4 +69,10 @@ module "mod_public_ip" {
   sku               = var.sku
   rg_name           = module.mod_resource_group.rg_name
   rg_location       = module.mod_resource_group.rg_location
+}
+
+# Associating NSG to Frontend Subnet
+resource "azurerm_subnet_network_security_group_association" "attach-nsg-to-frontend-subnet" {
+  subnet_id                 = module.mod_subnet["frontend-subnet"].subnet_id
+  network_security_group_id = module.mod_nsg.nsg_id
 }

@@ -1,9 +1,5 @@
 # Azure Networking Terraform Modules
 
-[
-[
-[
-
 A collection of **reusable, modular Terraform configurations** for provisioning a complete Azure networking stack — Resource Group, dual VNets, dynamic Subnets, NSG, Public IP, Azure Bastion Host, and VNet Peering — with remote state stored in Azure Blob Storage.
 
 > **Purpose:** Terraform modules practice project (2026) demonstrating module composition, `for_each` patterns, and AzureRM provider usage.
@@ -57,6 +53,10 @@ Root Configuration
 ```
 
 ***
+
+## 📁 Azure Resources Visualizer
+![My Screenshot](azure-networking-vizualizer.png)
+
 
 ## 📁 Repository Structure
 
